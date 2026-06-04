@@ -132,6 +132,8 @@ public static class IServiceCollectionExtensions
             services.AddScoped<CheckoutGateway>();
             services.AddScoped<BenefitPayGateway>();
             services.AddScoped<KnetGateway>();
+            services.AddScoped<RemitaGateway>();
+            services.AddScoped<OpayGateway>();
             return;
         }
 
@@ -157,6 +159,12 @@ public static class IServiceCollectionExtensions
                     break;
                 case PaymentGatewayType.Knet:
                     services.AddScoped<KnetGateway>();
+                    break;
+                case PaymentGatewayType.Remita:
+                    services.AddScoped<RemitaGateway>();
+                    break;
+                case PaymentGatewayType.Opay:
+                    services.AddScoped<OpayGateway>();
                     break;
             }
         }

@@ -41,6 +41,8 @@ public class PaymentGatewayFactory
             TryAddGateway(gateways, PaymentGatewayType.Checkout);
             TryAddGateway(gateways, PaymentGatewayType.BenefitPay);
             TryAddGateway(gateways, PaymentGatewayType.Knet);
+            TryAddGateway(gateways, PaymentGatewayType.Remita);
+            TryAddGateway(gateways, PaymentGatewayType.Opay);
         }
         else
         {
@@ -72,7 +74,7 @@ public class PaymentGatewayFactory
     {
         try
         {
-            IPaymentGateway gateway = gatewayType switch
+            IPaymentGateway? gateway = gatewayType switch
             {
                 PaymentGatewayType.Stripe => _serviceProvider.GetService<StripeGateway>(),
                 PaymentGatewayType.Paystack => _serviceProvider.GetService<PaystackGateway>(),
@@ -80,6 +82,8 @@ public class PaymentGatewayFactory
                 PaymentGatewayType.Checkout => _serviceProvider.GetService<CheckoutGateway>(),
                 PaymentGatewayType.BenefitPay => _serviceProvider.GetService<BenefitPayGateway>(),
                 PaymentGatewayType.Knet => _serviceProvider.GetService<KnetGateway>(),
+                PaymentGatewayType.Remita => _serviceProvider.GetService<RemitaGateway>(),
+                PaymentGatewayType.Opay => _serviceProvider.GetService<OpayGateway>(),
                 _ => null
             };
 

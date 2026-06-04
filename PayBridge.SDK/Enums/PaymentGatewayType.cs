@@ -37,5 +37,15 @@ public enum PaymentGatewayType
     /// <summary>
     /// Knet payment gateway
     /// </summary>
-    Knet = 6
+    Knet = 6,
+
+    /// <summary>
+    /// Remita payment gateway (Nigeria)
+    /// </summary>
+    Remita = 7,
+
+    /// <summary>
+    /// OPay payment gateway (Nigeria / Africa)
+    /// </summary>
+    Opay = 8
 }

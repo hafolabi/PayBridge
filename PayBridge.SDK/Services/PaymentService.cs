@@ -248,7 +248,7 @@ public class PaymentService : IPaymentService
         switch (request.Currency?.ToUpper())
         {
             case "NGN":
-                return ChooseAvailableGateway(PaymentGatewayType.Paystack, PaymentGatewayType.Flutterwave);
+                return ChooseAvailableGateway(PaymentGatewayType.Paystack, PaymentGatewayType.Opay, PaymentGatewayType.Remita, PaymentGatewayType.Flutterwave);
 
             case "KES":
             case "GHS":
@@ -319,6 +319,16 @@ public class PaymentService : IPaymentService
         if (transactionReference.StartsWith("KN_"))
         {
             return PaymentGatewayType.Knet;
+        }
+
+        if (transactionReference.StartsWith("REM_"))
+        {
+            return PaymentGatewayType.Remita;
+        }
+
+        if (transactionReference.StartsWith("OP_"))
+        {
+            return PaymentGatewayType.Opay;
         }
 
         // Default to configured default gateway
