@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using PayBridge.SDK.Application.Dtos;
 using PayBridge.SDK.Enums;
+using PayBridge.SDK.Gateways;
 using PayBridge.SDK.Interfaces;
 
 namespace PayBridge.SDK;
@@ -132,6 +133,7 @@ public static class IServiceCollectionExtensions
             services.AddScoped<CheckoutGateway>();
             services.AddScoped<BenefitPayGateway>();
             services.AddScoped<KnetGateway>();
+            services.AddScoped<RemitaGateway>();
             return;
         }
 
@@ -157,6 +159,9 @@ public static class IServiceCollectionExtensions
                     break;
                 case PaymentGatewayType.Knet:
                     services.AddScoped<KnetGateway>();
+                    break;
+                case PaymentGatewayType.Remita:
+                    services.AddScoped<RemitaGateway>();
                     break;
             }
         }

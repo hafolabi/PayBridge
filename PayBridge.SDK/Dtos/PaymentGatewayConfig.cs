@@ -12,6 +12,7 @@ public class PaymentGatewayConfig
     public CheckoutConfig Checkout { get; set; } = new();
     public BenefitPayConfig BenefitPay { get; set; } = new();
     public KnetConfig Knet { get; set; } = new();
+    public RemitaConfig Remita { get; set; } = new();
 }
 
 public class PaystackConfig
@@ -51,5 +52,13 @@ public class KnetConfig
     public string TransportId { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
     public string TerminalResourceKey { get; set; } = string.Empty;
+}
+
+public class RemitaConfig
+{
+    public string MerchantId { get; set; } = string.Empty;
+    public string ServiceTypeId { get; set; } = string.Empty;
+    public string ApiKey { get; set; } = string.Empty;
+    public bool IsSandbox { get; set; } = true;
 }
 
